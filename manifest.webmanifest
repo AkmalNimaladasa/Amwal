@@ -1,0 +1,19 @@
+{
+  "name": "Amwal — Your Daily Quest",
+  "short_name": "Amwal",
+  "description": "Build a life of barakah through intentional Deen and Dunya habits.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101b18",
+  "theme_color": "#101b18",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
