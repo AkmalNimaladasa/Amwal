@@ -1,29 +1,37 @@
-# Amwal 🌙
+# Amwal 🌱
 
-A mobile-first, installable habit RPG for intentional **Deen and Dunya** growth.
+A playful, mobile-first Deen and Dunya habit game inspired by the friendly, rewarding feel of language-learning apps.
 
-## Features
+## Daily quests
 
-- Daily Deen quests: salah, Qur'an, Tahajjud, adhkar, istighfar, du'a, sadaqah, gratitude, parents, family ties, character, halal choices, beneficial knowledge, masjid connection, Sunnah and service.
-- Daily Dunya quests: purposeful work after Fajr, planning, deep work, working smart, consistency, meaningful output, timing, market research, sales/outreach, skill-building, wealth management, fitness, recovery, attention management and review.
-- XP, levels, streaks, achievements, 2× XP boosters and completion celebrations.
-- A separate Dhikr tab and full-screen counting area: tap anywhere in the central counter area.
-- Individual lifetime totals and goals for each phrase. Astaghfirullah starts with a personal target of 300,000. Daily counts reset each new day; lifetime totals remain.
-- Local-first storage, JSON export, installable PWA and offline app shell.
+The experience is intentionally focused on four actions:
 
-## Run locally
+1. **Fajr → Barakah Work Block** — pray Fajr, then protect the quiet morning hours for focused, halal wealth-building. This is the featured main quest and contributes to both Deen and Dunya progress.
+2. **Create something valuable** — build or deliver something people genuinely need.
+3. **Reach the right people** — customer conversations, offers and follow-ups.
+4. **Manage wealth with barakah** — track money, save, give sadaqah and avoid waste and riba.
 
-Open `index.html` in a browser. For service-worker/PWA testing, serve the folder over localhost (for example, `python -m http.server 8000`).
+Complete quests to earn XP, grow your level, build streaks and unlock celebrations and boosters.
 
-## Publish with GitHub Pages
+## Dhikr
+
+- Dedicated Dhikr tab with lifetime totals and personal goals.
+- Full-screen counter: tap the large central area to count.
+- Each phrase has its own **Reset** control on the Dhikr list. Resetting requires confirmation and clears both lifetime and current-day counts for that phrase only.
+- Astaghfirullah has a personal lifetime goal of 300,000.
+- Daily counters reset at the new day; lifetime totals persist.
+
+## Install / publish
+
+This is a static PWA. Open `index.html` locally, or publish with GitHub Pages:
 
 1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select **main** and **/(root)**, then Save.
-4. Wait for GitHub Pages to publish the site. Install it from your mobile browser's **Add to Home Screen** option.
+2. Choose **Deploy from a branch**, then select `main` and `/(root)`.
+3. Save and wait for the site to publish.
+4. On mobile, open the published site and choose **Add to Home Screen**.
 
-## Data and sincerity
+The app shell is cached for offline use. Progress is stored locally in the browser; use Profile → Download JSON to back it up. It does not currently sync across devices.
 
-Progress is stored in this browser on this device. It is not automatically synced across devices, and clearing browser storage can erase it; use **Profile → Download JSON** for backups. Dhikr totals are personal records, not a measure of sincerity, acceptance or spiritual rank. XP is a motivational mechanic only—acts of worship are for Allah.
+## Intention
 
-Amwal is a personal productivity and remembrance companion, not a source of Islamic rulings. For religious questions, refer to reliable scholarship.
+XP is a motivational game mechanic, not a measure of sincerity, acceptance or spiritual rank. Worship is for Allah. Amwal is a personal tracker, not a source of Islamic rulings.
