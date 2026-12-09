@@ -28,7 +28,7 @@
 <div class="card"><div class="eyebrow">LIFETIME REMEMBRANCE</div><h2 style="font-size:30px;margin:6px 0" id="lifetimeTotal">0</h2><p class="muted" style="font-size:12px;margin:0">Total dhikr counted on this device, across all phrases.</p></div>
 <div class="section-head"><h2>Your lifetime goals</h2><small>Every remembrance counts</small></div><div id="dhikrRecords" class="records"></div>
 <button class="primary" style="width:100%" id="openCounter">Open full-screen counter →</button>
-<p class="muted" style="font-size:11px;line-height:1.6">Counts are a personal tracker, not a religious ruling or a measure of acceptance. Keep your intention sincere. You can set a personal target for each dhikr.</p>
+<p class="muted" style="font-size:11px;line-height:1.6">Counts are personal lifetime records stored on this device. Astaghfirullah starts with a 300,000 target; other targets are editable in a future settings update. Counts are not a measure of acceptance. Keep your intention sincere.</p>
 </section>
 <section id="progressPage" class="page">
 <div class="section-head"><h2>Your growth</h2><small>Progress, not perfection</small></div>
@@ -38,7 +38,7 @@
 </section>
 <section id="profilePage" class="page">
 <div class="section-head"><h2>Your settings</h2><small>Make it yours</small></div>
-<div class="card"><h3>How Amwal works</h3><p class="muted" style="font-size:12px;line-height:1.7">Complete a habit once per day to earn XP. Your level grows with consistent effort. Dhikr totals are lifetime counters stored on this device. Your progress stays private in this browser.</p></div>
+<div class="card"><h3>How Amwal works</h3><p class="muted" style="font-size:12px;line-height:1.7">Complete each habit once per day to earn XP. Include worship, character, health, learning, focused work, creating value, serving customers and managing wealth. The Work after Fajr quest rewards a purposeful morning work session. Your level grows with consistent effort. Dhikr lifetime totals are stored separately from today's count on this device. Your progress stays private in this browser.</p></div>
 <div class="card"><h3>Boosters</h3><div class="settingsrow"><span>✨ Double XP token</span><strong id="boosters">1 available</strong></div><button class="primary" id="useBooster">Activate next-quest 2× XP</button><p class="muted" style="font-size:10px">Earn a booster every 7-day streak. One booster doubles the next habit's XP.</p></div>
 <div class="card"><h3>Data & privacy</h3><div class="settingsrow"><span>Stored locally on this device</span><strong>🔒</strong></div><div class="settingsrow"><span>Export your progress</span><button class="pill" id="exportData">Download JSON</button></div><div class="settingsrow"><span>Reset all progress</span><button class="danger" id="resetData">Reset</button></div></div>
 </section>
@@ -69,10 +69,10 @@ const habits=[
 {id:'character',cat:'deen',icon:'🕊️',name:'Guard your character',desc:'Truthfulness, patience, humility and good manners',xp:15},
 {id:'halal',cat:'deen',icon:'🧭',name:'Choose what is halal',desc:'Be honest in earnings, choices and dealings',xp:15},
 {id:'service',cat:'deen',icon:'🤝',name:'Benefit another person',desc:'Help someone without expecting a return',xp:10},
-{id:'knowledge',cat:'deen',icon:'🎓',name:'Seek beneficial knowledge',desc:'Learn something that improves your deen',xp:10},
+{id:'knowledge',cat:'deen',icon:'🎓',name:'Seek beneficial knowledge',desc:'Learn something that improves your deen',xp:10},\n{id:'masjid',cat:'deen',icon:'🕌',name:'Connect with the masjid',desc:'Pray in congregation when reasonably able',xp:15},\n{id:'sunnah',cat:'deen',icon:'🌿',name:'Practise a Sunnah',desc:'Bring a Prophetic practice into your day',xp:10},\n{id:'forgive',cat:'deen',icon:'🕊️',name:'Forgive and let go',desc:'Release resentment and make amends where needed',xp:10},\n{id:'lowergaze',cat:'deen',icon:'👁️',name:'Guard your gaze and speech',desc:'Choose modesty, restraint and beneficial words',xp:10},
 {id:'fasting',cat:'deen',icon:'🌙',name:'Voluntary fast / good deed',desc:'Optional worship or another sincere good deed',xp:10},
 {id:'plan',cat:'dunya',icon:'🗺️',name:'Plan the day',desc:'Choose the one outcome that matters most',xp:10},
-{id:'deepwork',cat:'dunya',icon:'🎯',name:'Do focused deep work',desc:'Protect a distraction-free work block',xp:20},
+{id:'afterfajr',cat:'dunya',icon:'🌄',name:'Work after Fajr',desc:'Use the quiet morning for focused, meaningful work',xp:25},\n{id:'deepwork',cat:'dunya',icon:'🎯',name:'Do focused deep work',desc:'Protect a distraction-free work block',xp:20},
 {id:'smart',cat:'dunya',icon:'🧠',name:'Work smart',desc:'Use leverage, systems, tools and automation',xp:15},
 {id:'consistency',cat:'dunya',icon:'🔁',name:'Show up consistently',desc:'Keep a promise to yourself, even when small',xp:15},
 {id:'volume',cat:'dunya',icon:'📦',name:'Produce meaningful volume',desc:'Ship, publish, build or deliver real output',xp:20},
@@ -82,7 +82,7 @@ const habits=[
 {id:'skill',cat:'dunya',icon:'🛠️',name:'Build a valuable skill',desc:'Practise deliberately and learn by doing',xp:15},
 {id:'money',cat:'dunya',icon:'💰',name:'Manage wealth wisely',desc:'Track spending, save, give and avoid waste',xp:10},
 {id:'health',cat:'dunya',icon:'💪',name:'Move your body',desc:'Train, walk, stretch or play a sport',xp:10},
-{id:'sleep',cat:'dunya',icon:'😴',name:'Protect recovery',desc:'Prepare for quality sleep and enough rest',xp:10},
+{id:'sleep',cat:'dunya',icon:'😴',name:'Protect recovery',desc:'Prepare for quality sleep and enough rest',xp:10},\n{id:'wake',cat:'dunya',icon:'⏰',name:'Wake with intention',desc:'Rise on time and avoid losing the morning to scrolling',xp:10},\n{id:'priority',cat:'dunya',icon:'🏁',name:'Finish the highest-value task',desc:'Complete the task that moves your main goal forward',xp:20},\n{id:'portfolio',cat:'dunya',icon:'🧱',name:'Build proof of work',desc:'Improve a project, case study or portfolio asset',xp:15},\n{id:'customer',cat:'dunya',icon:'🗣️',name:'Listen to the market',desc:'Speak to a customer, user or potential client',xp:15},\n{id:'focusguard',cat:'dunya',icon:'📵',name:'Guard attention',desc:'Avoid time-wasting scrolling and distractions',xp:10},
 {id:'review',cat:'dunya',icon:'📝',name:'Review and improve',desc:'Reflect, measure and choose tomorrow’s next step',xp:10},
 {id:'network',cat:'dunya',icon:'🌐',name:'Build genuine relationships',desc:'Connect, collaborate and follow through',xp:10}
 ];
@@ -102,7 +102,7 @@ let data;try{data=JSON.parse(localStorage.getItem('amwal-save'))||fresh()}catch{
 let filter='all',activeDhikr='ast',undoStack=[];
 function save(){localStorage.setItem('amwal-save',JSON.stringify(data))}
 function dayKey(){return today()}
-function ensureDay(){let d=dayKey();if(data.day!==d){data.day=d;data.daily={};save()}}
+function ensureDay(){let d=dayKey();if(data.day!==d){data.day=d;data.daily={};data.dhikrDaily={};save()}}
 function level(){return Math.floor(data.xp/100)+1}
 function render(){ensureDay();document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});document.getElementById('xp').textContent=data.xp.toLocaleString();document.getElementById('streak').textContent=data.streak+' 🔥';document.getElementById('doneCount').textContent=Object.keys(data.daily).length+'/'+habits.length;document.getElementById('levelName').textContent='LEVEL '+level()+' · '+(['BEGINNER','SEEKER','BUILDER','ACHIEVER','STRIVER','LEADER','LEGEND'][Math.min(6,level()-1)]);document.getElementById('levelProgress').textContent=(data.xp%100)+' / 100 XP';document.getElementById('levelFill').style.width=(data.xp%100)+'%';document.getElementById('dayLabel').textContent=Object.keys(data.daily).length+' quests completed';
 let list=habits.filter(h=>filter==='all'||h.cat===filter);document.getElementById('habitList').innerHTML=list.map(h=>{let done=!!data.daily[h.id];return '<button class="habit '+(done?'done':'')+'" data-habit="'+h.id+'"><div class="habit-icon">'+h.icon+'</div><div class="habit-copy"><strong>'+h.name+'</strong><small>'+h.desc+'</small></div><span class="xp">+'+(h.xp*(data.boostNext?2:1))+' XP</span><span class="check">'+(done?'✓':'')+'</span></button>'}).join('');
