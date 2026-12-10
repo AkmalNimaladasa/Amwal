@@ -82,9 +82,12 @@ const dhikrs=[
 ];
 const today=()=>new Date().toLocaleDateString('en-CA');
 const fresh=()=>({xp:0,deenXp:0,dunyaXp:0,done:{},daily:{},streak:0,lastDay:'',totalDone:0,boosters:1,boostNext:false,dailyRewards:{},dhikr:{},dhikrDaily:{},history:[]});
-let data;try{data=JSON.parse(localStorage.getItem('amwal-save'))||fresh()}catch{data=fresh()}
+let data;
+try{data=JSON.parse(localStorage.getItem('amwal-save'))||fresh()}catch{data=fresh()}
+const defaults=fresh();
+data={...defaults,...(data&&typeof data==='object'?data:{}),daily:data?.daily&&typeof data.daily==='object'?data.daily:{},dhikr:data?.dhikr&&typeof data.dhikr==='object'?data.dhikr:{},dhikrDaily:data?.dhikrDaily&&typeof data.dhikrDaily==='object'?data.dhikrDaily:{},dailyRewards:data?.dailyRewards&&typeof data.dailyRewards==='object'?data.dailyRewards:{},history:Array.isArray(data?.history)?data.history:[],boosters:Number.isFinite(data?.boosters)?data.boosters:1};
 let filter='all',activeDhikr='ast',undoStack=[];
-function save(){localStorage.setItem('amwal-save',JSON.stringify(data))}
+function save(){try{localStorage.setItem('amwal-save',JSON.stringify(data))}catch(e){console.error('Amwal save failed:',e);toast('Could not save on this device')}}
 function dayKey(){return today()}
 function ensureDay(){let d=dayKey();if(data.day!==d){data.day=d;data.daily={};data.dhikrDaily={};save()}}
 function level(){return Math.floor(data.xp/100)+1}
@@ -103,6 +106,6 @@ document.getElementById('openCounter').onclick=()=>{document.getElementById('cou
 document.getElementById('useBooster').onclick=()=>{if(data.boostNext)return toast('Your next-quest booster is already active');if(data.boosters<1)return toast('No boosters yet — earn one at a 7-day streak');data.boosters--;data.boostNext=true;save();render();toast('2× XP booster activated!')};
 document.getElementById('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='amwal-progress.json';a.click();URL.revokeObjectURL(a.href)};
 document.getElementById('resetData').onclick=()=>{if(confirm('This permanently resets your Amwal progress on this device. Export first if you want a backup. Continue?')){data=fresh();save();render();toast('Progress reset')}};
-render();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+try{render()}catch(e){console.error('Amwal startup error:',e);document.getElementById('habitList').innerHTML='<div class="empty">Amwal hit a startup issue. Please refresh the app.</div>';toast('App startup issue — refresh once')}if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Service worker:',e)));
 </script>
 </body></html>
