@@ -16,12 +16,25 @@
 <header class="top"><div class="brand"><div class="brand-mark">✦</div> AMWAL</div><div class="date" id="today"></div><div class="avatar">🌙</div></header>
 <main id="homePage" class="page active">
 <section class="hero"><div class="eyebrow">YOUR DAILY QUEST · بِسْمِ الله</div><h1>Build a life of<br>barakah.</h1><p>Small, sincere actions. Consistent effort. A better you, by Allah's permission.</p>
-<div class="stats"><div class="stat"><strong id="xp">0</strong><span>TOTAL XP ✨</span></div><div class="stat"><strong id="streak">0 🔥</strong><span>DAY STREAK</span></div><div class="stat"><strong id="doneCount">0/0</strong><span>DONE TODAY</span></div></div>
+<div class="stats"><div class="stat"><strong id="xp">0</strong><span>TOTAL XP ✨</span></div><div class="stat"><strong id="streak">0 🔥</strong><span>DAY STREAK</span></div><div class="stat"><strong id="doneCount">0/12</strong><span>DONE TODAY</span></div></div>
 <div class="levelrow"><strong id="levelName">LEVEL 1 · BEGINNER</strong><span id="levelProgress">0 / 100 XP</span></div><div class="track"><div class="fill" id="levelFill"></div></div>
 </section>
 <div class="section-head"><h2>Today's journey</h2><small id="dayLabel">One day at a time</small></div>
 <div class="journey"><button class="pill active" data-filter="all">All quests</button><button class="pill" data-filter="deen">🌙 Deen</button><button class="pill" data-filter="dunya">⚡ Dunya</button></div>
-<div id="habitList" class="habit-list"></div>
+<div id="habitList" class="habit-list">
+<button class="habit featured" data-habit="afterfajr"><div class="habit-icon">🌅</div><div class="habit-copy"><strong>Fajr → Barakah Work Block</strong><small>Pray Fajr, then protect your best morning hours for focused, halal wealth-building.</small></div><span class="xp">+40 XP</span><span class="check"></span></button>
+<button class="habit" data-habit="tahajjud"><div class="habit-icon">🌙</div><div class="habit-copy"><strong>Tahajjud & dua for rizq</strong><small>Wake before Fajr when able, pray night prayer and ask Allah for halal provision and barakah.</small></div><span class="xp">+25 XP</span><span class="check"></span></button>
+<button class="habit" data-habit="istighfar"><div class="habit-icon">🤲</div><div class="habit-copy"><strong>Daily istighfar</strong><small>Frequently seek Allah’s forgiveness with sincerity.</small></div><span class="xp">+20 XP</span><span class="check"></span></button>
+<button class="habit" data-habit="sadaqah"><div class="habit-icon">💚</div><div class="habit-copy"><strong>Give sadaqah</strong><small>Give charity regularly, even if it is a small amount.</small></div><span class="xp">+20 XP</span><span class="check"></span></button>
+<button class="habit" data-habit="ihsan"><div class="habit-icon">🏆</div><div class="habit-copy"><strong>Work with ihsan</strong><small>Do excellent work with honesty, care and excellence for the sake of Allah.</small></div><span class="xp">+20 XP</span><span class="check"></span></button>
+<button class="habit" data-habit="family"><div class="habit-icon">👨‍👩‍👧‍👦</div><div class="habit-copy"><strong>Maintain family ties</strong><small>Keep in touch, show kindness and uphold the rights of your relatives.</small></div><span class="xp">+15 XP</span><span class="check"></span></button>
+<button class="habit" data-habit="niyyah"><div class="habit-icon">❤️</div><div class="habit-copy"><strong>Renew your niyyah</strong><small>Set the intention to earn halal rizq, provide for your family and benefit others for Allah’s sake.</small></div><span class="xp">+15 XP</span><span class="check"></span></button>
+<button class="habit" data-habit="create"><div class="habit-icon">🛠️</div><div class="habit-copy"><strong>Create something valuable</strong><small>Build, improve or deliver something people genuinely need.</small></div><span class="xp">+20 XP</span><span class="check"></span></button>
+<button class="habit" data-habit="reach"><div class="habit-icon">📣</div><div class="habit-copy"><strong>Reach the right people</strong><small>Talk to a potential customer, make an offer or follow up.</small></div><span class="xp">+20 XP</span><span class="check"></span></button>
+<button class="habit" data-habit="wealth"><div class="habit-icon">💰</div><div class="habit-copy"><strong>Manage wealth with barakah</strong><small>Track your money, fulfil obligations, save and avoid riba and waste.</small></div><span class="xp">+15 XP</span><span class="check"></span></button>
+<button class="habit" data-habit="belowmeans"><div class="habit-icon">🏡</div><div class="habit-copy"><strong>Live below your means</strong><small>Spend less than you earn, avoid lifestyle inflation and build financial resilience.</small></div><span class="xp">+20 XP</span><span class="check"></span></button>
+<button class="habit" data-habit="invest"><div class="habit-icon">📈</div><div class="habit-copy"><strong>Invest halal</strong><small>Build long-term wealth through Shariah-compliant investments; understand the risks before investing.</small></div><span class="xp">+20 XP</span><span class="check"></span></button>
+</div>
 <div class="section-head"><h2>Milestones</h2><small>Keep showing up</small></div><div class="card achievement"><div class="medal">🏅</div><div><strong id="milestone">First steps</strong><br><small id="milestoneSub">Complete your first daily quest.</small></div></div>
 </main>
 <section id="dhikrPage" class="page">
